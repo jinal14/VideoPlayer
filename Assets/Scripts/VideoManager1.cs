@@ -27,7 +27,7 @@ public class VideoManager1 : MonoBehaviour
 
     public MeshRenderer quadMesh;
 
-    public Text text;
+   
     public GameObject[] videoPlayButtons;
     public GameObject[] playPauseButtons;
 
@@ -40,7 +40,6 @@ public class VideoManager1 : MonoBehaviour
     private void Start()
     {
         videoPlayer.playOnAwake = false;
-       // text.text = "Play 360" + "\u00B0";
     }
 
     public void DisableForThreeSixtee()
@@ -73,11 +72,6 @@ public class VideoManager1 : MonoBehaviour
         {
             videoPlayButtons[i].SetActive(false);
         }
-
-        /*for (int i = 0; i < playPauseButtons.Length; i++)
-        {
-            playPauseButtons[i].SetActive(true);
-        }*/
     }
 
     public void EnableButtons()
@@ -86,18 +80,8 @@ public class VideoManager1 : MonoBehaviour
         for (int i = 0; i < videoPlayButtons.Length; i++)
         {
             videoPlayButtons[i].SetActive(true);
+            
         }
-
-        /*for (int i = 0; i < playPauseButtons.Length; i++)
-        {
-            playPauseButtons[i].SetActive(false);
-        }*/
-
-        /*if (skyboxPlaying)
-        {
-            EnableForThreeSictee();
-            skyboxPlaying = false;
-        }*/
     }
 
     private void Update()
@@ -115,6 +99,7 @@ public class VideoManager1 : MonoBehaviour
                 if (timer >= 2f)
                 {
                     hit.collider.GetComponent<Button>().onClick.Invoke();
+                    
                     playing = true;
                     checkExit = false;
                 }
@@ -125,7 +110,7 @@ public class VideoManager1 : MonoBehaviour
         {
             playing = false;
             timer = 0;
-            img.SetActive(false);
+            // img.SetActive(false);
             if (!checkExit)
             {
                 checkExit = true;
@@ -145,9 +130,9 @@ public class VideoManager1 : MonoBehaviour
 
     public void PlayVideo(int index)
     {
-        //img.SetActive(false);
+        img.SetActive(false);
         DisableButtons();
-        //menuButtonsPanel.SetActive(false); // ✅ Added: Hide 4-button panel
+        //menuButtonsPanel.SetActive(false); // 
         currentVideoIndex = index;
         videoScreen.SetActive(true);
         videoPlayer.Stop();
@@ -168,6 +153,6 @@ public class VideoManager1 : MonoBehaviour
         videoScreen.SetActive(false);
         menuPanel.SetActive(true);
         backButton.SetActive(false);
-        menuButtonsPanel.SetActive(true); // ✅ Added: Show 4-button panel again
+        menuButtonsPanel.SetActive(true); // 
     }
 }
